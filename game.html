@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เกมตอบคำถามสำหรับเบบี๋ 💕</title>
+  <style>
+    body {
+      background: linear-gradient(#ffdde1, #ee9ca7);
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    .quiz-box {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    .option {
+      display: block;
+      margin: 10px auto;
+      padding: 12px;
+      background: #ff6f91;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      width: 80%;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #ff3d6e;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.3em;
+    }
+    #nextPage {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 15px;
+      background-color: #93B9DD;
+      color: white;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h1 id="question">คำถามจะมาอยู่ตรงนี้</h1>
+    <div id="options"></div>
+    <p id="result"></p>
+  </div>
+
+  <button id="nextPage" onclick="goNext()">ไปกันต่ออ ➡️</button>
+
+  <script>
+    // คำถามทั้งหมด
+    const quizData = [
+      {
+        question: "เราสองคนรู้จักกันครั้งแรกที่ไหน?",
+        options: ["Rov", "Discord", "Facebook"],
+        answer: "Rov"
+      },
+      {
+        question: "หนูชอบกินอะไรที่สุด?",
+        options: ["ชาบู", "หมูกระทะ", "แซลมอน"],
+        answer: "แซลมอน"
+      },
+      {
+        question: "ใครขี้งอนกว่ากัน? 😝",
+        options: ["หนูอ้อม", "น้องอ้อม","เด็กหญิงพรรณวษา","อ้วน"],
+        answer: "เด็กหญิงพรรณวษา"
+      },
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      document.getElementById("result").textContent = "";
+      let q = quizData[current];
+      document.getElementById("question").textContent = q.question;
+      let optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.className = "option";
+        btn.onclick = () => checkAnswer(opt);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      let correct = quizData[current].answer;
+      if(selected === correct) {
+        document.getElementById("result").textContent = "เก่งเกิ้นนนนนน 💖";
+        score++;
+      } else {
+        document.getElementById("result").textContent = "ว้ายย ไม่ถูกจ้าาา เอาใหม่สิ 😝";
+        return; // ไม่ไปต่อจนกว่าจะตอบถูก
+      }
+
+      // ไปคำถามถัดไป
+      current++;
+      if(current < quizData.length) {
+        setTimeout(loadQuestion, 1000);
+      } else {
+        setTimeout(showFinal, 1000);
+      }
+    }
+
+    function showFinal() {
+      document.querySelector(".quiz-box").innerHTML = `
+        <h1>เกมจบแล้ว! 🎉</h1>
+        <p>เก่งมากเลยย ถูกหมดเลยอ่ะ ${score} / ${quizData.length} ข้อ</p>
+        <p>รางวัลไม่มีหรอกน้องงง  ไปกันต่อเลยม่ะ💕</p>
+      `;
+      document.getElementById("nextPage").style.display = "block";
+    }
+
+    function goNext() {
+      window.location.href = "letter.html"; // เปลี่ยนชื่อไฟล์ปลายทางตามต้องการ
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

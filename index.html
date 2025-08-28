@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ล็อกอินเข้าสู่เว็บของเรา 💕</title>
+  <style>
+    body {
+      background: linear-gradient(#a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+    }
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    .input-group {
+      position: relative;
+      display: inline-block;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1em;
+    }
+    .toggle-btn {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 15px;
+      background-color: #ff6f91;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>💖 Memories between us 💖</h2>
+    <div class="input-group">
+      <input type="password" id="password" placeholder="ใส่รหัสลับของเรา">
+      <button type="button" class="toggle-btn" onclick="togglePassword()">👁️</button>
+    </div><br>
+    <button onclick="checkPassword()">ไปกันเลยยยย </button>
+  </div>
+
+  <script>
+    function checkPassword() {
+      let pass = document.getElementById("password").value;
+      if(pass === "3110") { // ตั้งรหัสลับที่นี่
+        window.location.href = "game.html";
+      } else {
+        alert("รหัสไม่ถูกต้องน้า คำใบ้คือ วันสำคัญ😝");
+      }
+    }
+
+    function togglePassword() {
+      let input = document.getElementById("password");
+      if (input.type === "password") {
+        input.type = "text";
+      } else {
+        input.type = "password";
+      }
+    }
+  </script>
+</body>
+</html>

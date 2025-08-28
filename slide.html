@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>สไลด์รูปและวิดีโอ 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Sarabun", sans-serif;
+      background: linear-gradient(#ffe6f2, #fddde6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slideshow-container {
+      width: 80%;
+      max-width: 900px;
+      height: auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      background: #fff;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      text-align: center;
+    }
+
+    .slide img, .slide video {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 20px;
+      max-height: 500px;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 12px;
+      color: white;
+      font-weight: bold;
+      font-size: 24px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+      user-select: none;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .caption {
+      margin-top: 15px;
+      font-size: 22px;
+      color: #a44;
+      text-align: center;
+    }
+
+    /* ปุ่มวงกลม Start */
+    #startMusic {
+      position: fixed;
+      right: 30px;
+      bottom: 130px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: none;
+      background: #ff6f91;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    /* iframe YouTube มุมขวาล่าง */
+    #ytPlayer {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 200px;
+      height: 113px; /* อัตราส่วน 16:9 */
+      border: none;
+      z-index: 999;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ปุ่ม Start -->
+  <button id="startMusic">Start</button>
+
+  <!-- เพลง YouTube มุมขวาล่าง -->
+  <iframe id="ytPlayer" 
+          src="https://www.youtube.com/embed/iIOHCtxiUiE?enablejsapi=1&loop=1&playlist=iIOHCtxiUiE" 
+          allow="autoplay"width="100" height="50"></iframe>
+
+  <div class="slideshow-container">
+    <div class="slide">
+      <img src="image/1.jpg" alt="รูป1">
+    </div>
+    <div class="slide">
+      <video muted loop playsinline>
+        <source src="image/8.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="slide">
+      <img src="image/2.jpg" alt="รูป2">
+    </div>
+    <div class="slide">
+      <img src="image/3.jpg" alt="รูป3">
+    </div>
+    <div class="slide">
+      <video muted loop playsinline>
+        <source src="image/9.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="slide">
+      <img src="image/4.jpg" alt="รูป4">
+    </div>
+    <div class="slide">
+      <video muted loop playsinline>
+        <source src="image/10.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="slide">
+      <img src="image/5.jpg" alt="รูป5">
+    </div>
+    <div class="slide">
+      <img src="image/6.jpg" alt="รูป6">
+    </div>
+    <div class="slide">
+      <img src="image/7.jpg" alt="รูป7">
+    </div>
+
+    <!-- ปุ่มเลื่อนสไลด์ -->
+    <a class="prev" onclick="plusSlides(-1)">❮</a>
+    <a class="next" onclick="plusSlides(1)">❯</a>
+  </div>
+
+  <div class="caption">ตั้งใจทำให้เบบี๋มากๆเลยนะ 💖</div>
+
+  <script>
+    // สไลด์โชว์
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+
+    function showSlides(n) {
+      if(n >= slides.length) { slideIndex = 0; }
+      if(n < 0) { slideIndex = slides.length - 1; }
+      for(let i=0;i<slides.length;i++){
+        slides[i].style.display="none";
+        let video = slides[i].querySelector("video");
+        if(video) video.pause();
+      }
+      slides[slideIndex].style.display = "block";
+      let currentVideo = slides[slideIndex].querySelector("video");
+      if(currentVideo) currentVideo.play();
+    }
+
+    function plusSlides(n){
+      showSlides(slideIndex += n);
+    }
+
+    function autoSlide(){
+      slideIndex++;
+      showSlides(slideIndex);
+      setTimeout(autoSlide, 5000);
+    }
+
+    showSlides(slideIndex);
+    autoSlide();
+
+    // เล่นเพลงหลังคลิกปุ่ม Start
+    const startBtn = document.getElementById("startMusic");
+    const ytPlayer = document.getElementById("ytPlayer");
+
+    startBtn.addEventListener("click", () => {
+      ytPlayer.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+    });
+  </script>
+</body>
+</html>
